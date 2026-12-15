@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('content')
@@ -27,6 +28,7 @@
                     <th class="px-4 py-3">IMEI</th>
                     <th class="px-4 py-3">Warna / BH</th>
                     <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3">Catatan</th>
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
             </thead>
@@ -43,6 +45,11 @@
                                 {{ ucfirst($unit->status) }}
                             </span>
                         </td>
+
+                        {{-- Kolom Catatan --}}
+                        <td class="px-4 py-3">{{ $unit->notes ?? '-' }}</td>
+
+                        {{-- Kolom Aksi --}}
                         <td class="px-4 py-3 text-right space-x-2">
                             <a href="{{ route('iphone-units.edit', $unit) }}" class="text-amber-600 hover:underline font-medium">Edit</a>
                             <form action="{{ route('iphone-units.destroy', $unit) }}" method="POST" class="inline" onsubmit="return confirm('Hapus unit ini?')">
@@ -54,7 +61,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-6 text-center text-slate-500">Data unit tidak ditemukan.</td>
+                        <td colspan="7" class="px-4 py-6 text-center text-slate-500">Data unit tidak ditemukan.</td>
                     </tr>
                 @endforelse
             </tbody>

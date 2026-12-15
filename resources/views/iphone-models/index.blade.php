@@ -27,6 +27,7 @@
                     <th class="px-4 py-3">Storage</th>
                     <th class="px-4 py-3">Tarif Harian</th>
                     <th class="px-4 py-3">Tarif Mingguan</th>
+                    <th class="px-4 py-3">Deskripsi</th>
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
             </thead>
@@ -38,6 +39,7 @@
                         <td class="px-4 py-3">{{ $model->storage }}</td>
                         <td class="px-4 py-3">Rp {{ number_format($model->daily_price, 0, ',', '.') }}</td>
                         <td class="px-4 py-3">{{ $model->weekly_price ? 'Rp ' . number_format($model->weekly_price, 0, ',', '.') : '-' }}</td>
+                        <td class="px-4 py-3">{{ $model->description }}</td>
                         <td class="px-4 py-3 text-right space-x-2">
                             <a href="{{ route('iphone-models.edit', $model) }}" class="text-amber-600 hover:underline font-medium">Edit</a>
                             <form action="{{ route('iphone-models.destroy', $model) }}" method="POST" class="inline" onsubmit="return confirm('Hapus model ini?')">
@@ -49,7 +51,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-6 text-center text-slate-500">Data model tidak ditemukan.</td>
+                        <td colspan="7" class="px-4 py-6 text-center text-slate-500">Data model tidak ditemukan.</td>
                     </tr>
                 @endforelse
             </tbody>
