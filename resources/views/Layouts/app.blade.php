@@ -20,14 +20,15 @@
                 <a href="{{ route('renters.index') }}" class="hover:text-sky-400 {{ request()->routeIs('renters.*') ? 'text-sky-400 font-semibold' : '' }}">Penyewa</a>
                 <a href="{{ route('rentals.index') }}" class="hover:text-sky-400 {{ request()->routeIs('rentals.*') ? 'text-sky-400 font-semibold' : '' }}">Transaksi Sewa</a>
 
-                {{--
-                <form method="POST" action="{{ route('logout') }}" class="inline">
-                    @csrf
-                    <button type="submit" class="bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded text-xs font-medium">
-                        Logout
-                    </button>
-                </form>
-                --}}
+                @auth
+                    <span class="text-slate-300 text-xs">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded text-xs font-medium">
+                            Logout
+                        </button>
+                    </form>
+                @endauth
             </div>
         </div>
     </nav>
