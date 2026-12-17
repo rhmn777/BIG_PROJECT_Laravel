@@ -27,7 +27,7 @@
                     <th class="px-4 py-3">Storage</th>
                     <th class="px-4 py-3">Tarif Harian</th>
                     <th class="px-4 py-3">Tarif Mingguan</th>
-                    <th class="px-4 py-3">Deskripsi</th>
+                    <th class="px-4 py-3">Kelengkapan</th>
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
             </thead>
