@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('content')
@@ -19,6 +18,14 @@
         @endif
     </form>
 
+    @php
+        $physicalConditions = [
+            'mulus' => 'Mulus',
+            'lecet_wajar' => 'Lecet Wajar',
+            'perlu_cek' => 'Perlu Cek',
+        ];
+    @endphp
+
     <div class="overflow-x-auto">
         <table class="w-full text-sm text-left border-collapse">
             <thead class="bg-slate-50 border-y border-slate-200 text-slate-600">
@@ -28,7 +35,7 @@
                     <th class="px-4 py-3">IMEI</th>
                     <th class="px-4 py-3">Warna / BH</th>
                     <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3">Catatan</th>
+                    <th class="px-4 py-3">Kondisi Fisik</th>
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
             </thead>
@@ -46,8 +53,10 @@
                             </span>
                         </td>
 
-                        {{-- Kolom Catatan --}}
-                        <td class="px-4 py-3">{{ $unit->notes ?? '-' }}</td>
+                        {{-- Kolom Kondisi Fisik --}}
+                        <td class="px-4 py-3">
+                            {{ $physicalConditions[$unit->physical_condition] ?? ucfirst(str_replace('_', ' ', (string) $unit->physical_condition)) ?: '-' }}
+                        </td>
 
                         {{-- Kolom Aksi --}}
                         <td class="px-4 py-3 text-right space-x-2">

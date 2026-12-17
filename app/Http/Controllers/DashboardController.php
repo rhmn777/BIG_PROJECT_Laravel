@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\IphoneUnit;
 use App\Models\Rental;
 use App\Models\Renter;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -15,7 +16,10 @@ class DashboardController extends Controller
         $rentedUnits = IphoneUnit::where('status', 'disewa')->count();
         $activeRenters = Renter::where('status', 'aktif')->count();
         $activeRentalsCount = Rental::whereIn('status', ['sedang_disewa', 'terlambat'])->count();
-        $totalRevenue = Rental::sum('total_amount');
+
+        $rentalRevenue = (int) Rental::sum(DB::raw('rental_days * daily_rate_snapshot'));
+        $settledFineRevenue = (int) Rental::where('fine_settled', true)->sum('late_fee');
+        $totalRevenue = $rentalRevenue + $settledFineRevenue;
 
         $upcomingReturns = Rental::with(['renter', 'unit.model'])
             ->whereIn('status', ['sedang_disewa', 'terlambat'])

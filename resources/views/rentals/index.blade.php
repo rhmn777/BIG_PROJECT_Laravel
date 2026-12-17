@@ -49,7 +49,14 @@
                             </span>
                         </td>
                         <td class="px-4 py-3 text-right space-x-2">
-                            <a href="{{ route('rentals.edit', $rental) }}" class="text-amber-600 hover:underline font-medium">Proses / Edit</a>
+                            @if($rental->late_fee > 0 && ! $rental->fine_settled)
+                                <form action="{{ route('rentals.settleFine', $rental) }}" method="POST" class="inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="text-emerald-600 hover:underline font-medium">Selesai</button>
+                                </form>
+                            @endif
+                            <a href="{{ route('rentals.edit', $rental) }}" class="text-amber-600 hover:underline font-medium">Edit</a>
                             <form action="{{ route('rentals.destroy', $rental) }}" method="POST" class="inline" onsubmit="return confirm('Hapus transaksi ini?')">
                                 @csrf
                                 @method('DELETE')

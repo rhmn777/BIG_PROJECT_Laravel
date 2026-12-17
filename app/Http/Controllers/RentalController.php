@@ -68,6 +68,7 @@ class RentalController extends Controller
                 'rental_days' => $days,
                 'daily_rate_snapshot' => $rate,
                 'late_fee' => $lateFee,
+                'fine_settled' => false,
                 'total_amount' => ($days * $rate) + $lateFee,
                 'status' => 'sedang_disewa',
                 'return_notes' => $validated['return_notes'] ?? null,
@@ -102,11 +103,16 @@ class RentalController extends Controller
             $days = max(1, $start->diffInDays($due));
             $lateFee = (int) ($validated['late_fee'] ?? 0);
 
+            $fineSettled = $lateFee === 0
+                ? false
+                : ($lateFee === (int) $rental->late_fee ? (bool) $rental->fine_settled : false);
+
             $rental->update([
                 'due_date' => $due->toDateString(),
                 'returned_date' => $validated['returned_date'] ?? ($validated['status'] === 'selesai' ? now()->toDateString() : null),
                 'rental_days' => $days,
                 'late_fee' => $lateFee,
+                'fine_settled' => $fineSettled,
                 'total_amount' => ($days * $rental->daily_rate_snapshot) + $lateFee,
                 'status' => $validated['status'],
                 'return_notes' => $validated['return_notes'] ?? null,
@@ -121,6 +127,16 @@ class RentalController extends Controller
 
         return redirect()->route('rentals.index')
             ->with('success', 'Transaksi sewa berhasil diperbarui.');
+    }
+
+    public function settleFine(Rental $rental)
+    {
+        if ($rental->late_fee > 0 && ! $rental->fine_settled) {
+            $rental->update(['fine_settled' => true]);
+        }
+
+        return redirect()->route('rentals.index')
+            ->with('success', 'Denda telah ditandai selesai dan masuk ke total pendapatan.');
     }
 
     public function destroy(Rental $rental)

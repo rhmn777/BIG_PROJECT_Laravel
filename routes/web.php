@@ -19,6 +19,8 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('iphone-units', IphoneUnitController::class)->except(['show']);
     Route::resource('renters', RenterController::class)->except(['show']);
     Route::resource('rentals', RentalController::class)->except(['show']);
+    Route::patch('/rentals/{rental}/settle-fine', [RentalController::class, 'settleFine'])->name('rentals.settleFine');
+
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

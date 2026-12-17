@@ -59,11 +59,6 @@
             </div>
         </div>
 
-        <div>
-            <label class="block text-sm font-medium mb-1">Catatan Unit</label>
-            <textarea name="notes" rows="2" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">{{ old('notes', $iphoneUnit->notes) }}</textarea>
-        </div>
-
         <div class="flex justify-end gap-2 pt-2">
             <a href="{{ route('iphone-units.index') }}" class="px-4 py-2 rounded-lg bg-slate-200 text-sm">Batal</a>
             <button type="submit" class="px-4 py-2 rounded-lg bg-sky-600 text-white text-sm font-medium">Perbarui</button>

@@ -32,7 +32,6 @@
                 <select name="status" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
                     <option value="sedang_disewa" {{ old('status', $rental->status) === 'sedang_disewa' ? 'selected' : '' }}>Sedang Disewa</option>
                     <option value="terlambat" {{ old('status', $rental->status) === 'terlambat' ? 'selected' : '' }}>Terlambat</option>
-                    <option value="selesai" {{ old('status', $rental->status) === 'selesai' ? 'selected' : '' }}>Selesai (Unit Kembali)</option>
                 </select>
             </div>
         </div>

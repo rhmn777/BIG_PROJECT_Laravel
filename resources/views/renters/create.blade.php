@@ -10,15 +10,9 @@
             <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
             <input type="text" name="name" value="{{ old('name') }}" required class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">No. HP / WhatsApp</label>
-                <input type="text" name="phone" value="{{ old('phone') }}" required class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Email (Opsional)</label>
-                <input type="email" name="email" value="{{ old('email') }}" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
-            </div>
+        <div>
+            <label class="block text-sm font-medium mb-1">No. HP / WhatsApp</label>
+            <input type="text" name="phone" value="{{ old('phone') }}" required class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -43,7 +37,7 @@
             <label class="block text-sm font-medium mb-1">Status</label>
             <select name="status" class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
                 <option value="aktif">Aktif</option>
-                <option value="diblokir">Diblokir</option>
+                <option value="tidak_aktif">Tidak Aktif</option>
             </select>
         </div>
 

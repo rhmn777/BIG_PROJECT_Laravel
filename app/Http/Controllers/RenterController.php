@@ -38,7 +38,7 @@ class RenterController extends Controller
             'address' => ['required', 'string'],
             'identity_type' => ['required', Rule::in(['KTP', 'SIM', 'KTM', 'PASPOR'])],
             'identity_number' => ['required', 'string', 'max:50'],
-            'status' => ['required', Rule::in(['aktif', 'diblokir'])],
+            'status' => ['required', Rule::in(['aktif', 'tidak_aktif'])],
         ]);
 
         Renter::create($validated);
@@ -61,7 +61,7 @@ class RenterController extends Controller
             'address' => ['required', 'string'],
             'identity_type' => ['required', Rule::in(['KTP', 'SIM', 'KTM', 'PASPOR'])],
             'identity_number' => ['required', 'string', 'max:50'],
-            'status' => ['required', Rule::in(['aktif', 'diblokir'])],
+            'status' => ['required', Rule::in(['aktif', 'tidak_aktif'])],
         ]);
 
         $renter->update($validated);

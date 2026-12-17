@@ -20,6 +20,7 @@ class Rental extends Model
         'rental_days',
         'daily_rate_snapshot',
         'late_fee',
+        'fine_settled',
         'total_amount',
         'status',
         'return_notes',
@@ -34,6 +35,7 @@ class Rental extends Model
             'rental_days' => 'integer',
             'daily_rate_snapshot' => 'integer',
             'late_fee' => 'integer',
+            'fine_settled' => 'boolean',
             'total_amount' => 'integer',
         ];
     }
